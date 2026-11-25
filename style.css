@@ -1,0 +1,115 @@
+    /* Base Deep Cosmic Canvas + Subtle Architectural Grid */
+
+    ::-webkit-scrollbar {
+        display: none;
+    }
+
+
+    body {
+      background-color: #06080F;
+      color: #F8FAFC;
+    }
+
+    /* .bg-cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    } */
+
+    .ease:hover {
+        transform: translateY(-9px);
+        animation: animate 1s ease-in-out;
+    }
+
+    /* Authentic Frosted Glassmorphism Surfaces */
+    .glass-nav {
+      background: linear-gradient(135deg, rgba(18, 24, 39, 0.72) 0%, rgba(12, 16, 28, 0.58) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 40px -15px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .glass-banner {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 20px 45px -15px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border-color: rgba(34, 211, 238, 0.38);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Ambient Floating Aurora & Glass Card Motion */
+    @keyframes auroraFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -20px, 0) scale(1.07); }
+    }
+
+    @keyframes cardLevitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-aurora-1 { animation: auroraFloat 11s ease-in-out infinite; }
+    .animate-aurora-2 { animation: auroraFloat 14s ease-in-out infinite reverse; }
+    .animate-levitate { animation: cardLevitate 5.5s ease-in-out infinite; }
+    .animate-levitate-delayed { animation: cardLevitate 6.5s ease-in-out 1.5s infinite; }
+    .animate-prism-spin { animation: slowSpin 26s linear infinite; transform-origin: center; }
+
+    /* Interactive Tab & Scope Chip Active States */
+    .hero-tab.active {
+      background: linear-gradient(135deg, #22D3EE 0%, #3B82F6 100%);
+      color: #06080F;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .scope-chip.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(139, 92, 246, 0.28));
+      border-color: #22D3EE;
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-aurora-1,
+      .animate-aurora-2,
+      .animate-levitate,
+      .animate-levitate-delayed,
+      .animate-prism-spin {
+        animation: none !important;
+      }
+    }
