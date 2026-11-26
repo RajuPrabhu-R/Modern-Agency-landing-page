@@ -25,39 +25,20 @@ const heroPreviews = {
       }
     };
 
-    function switchHeroPreview(key, clickedTab) {
-      document.querySelectorAll('.hero-tab').forEach((tab) => {
-        tab.classList.remove('active');
-        tab.classList.add('text-white/75');
-      });
-      clickedTab.classList.add('active');
-      clickedTab.classList.remove('text-white/75');
-
-      const data = heroPreviews[key];
-      document.getElementById('preview-badge').textContent = data.badge;
-      document.getElementById('preview-stat').textContent = data.stat;
-      document.getElementById('preview-title').textContent = data.title;
-      document.getElementById('preview-desc').textContent = data.desc;
-      document.getElementById('preview-percent').textContent = data.percent;
-      document.getElementById('preview-bar').style.width = data.width;
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const counters = document.querySelectorAll('.counter');
-      const duration = 1800;
+    document.addEventListener("DOMContentLoaded", () => {
+      const counters = document.querySelectorAll(".counter");
+      const duration = 1600;
 
       const animateCounter = (el) => {
-        const target = Number(el.getAttribute('data-target'));
-        const suffix = el.getAttribute('data-suffix') || '';
+        const target = Number(el.getAttribute("data-target"));
+        const suffix = el.getAttribute("data-suffix") || "";
         const startTime = performance.now();
 
         const update = (currentTime) => {
           const elapsed = currentTime - startTime;
           const progress = Math.min(elapsed / duration, 1);
           const easeOut = 1 - Math.pow(1 - progress, 3);
-          const currentValue = Math.floor(easeOut * target);
-
-          el.textContent = currentValue + suffix;
+          el.textContent = Math.floor(easeOut * target) + suffix;
 
           if (progress < 1) {
             requestAnimationFrame(update);
@@ -78,8 +59,18 @@ const heroPreviews = {
             }
           });
         },
-        { threshold: 0.2 }
+        { threshold: 0.25 }
       );
 
       counters.forEach((counter) => observer.observe(counter));
+
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
+      if (form && status) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          status.classList.remove("hidden");
+          form.reset();
+        });
+      }
     });
