@@ -26,6 +26,44 @@ const heroPreviews = {
     };
 
     document.addEventListener("DOMContentLoaded", () => {
+
+      const progressBar = document.getElementById("scroll-progressbar");
+      const header = document.getElementById("site-header");
+
+      const handleScroll = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (progressBar && docHeight > 0) {
+          progressBar.style.width = (scrollTop / docHeight) * 100 + "%";
+        }
+        if (header) {
+          if (scrollTop > 20) {
+            header.classList.add("shadow-sm");
+          } else {
+            header.classList.remove("shadow-sm");
+          }
+        }
+      };
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+
       const counters = document.querySelectorAll(".counter");
       const duration = 1600;
 
